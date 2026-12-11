@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Things I Enjoy</title>
+<link rel="stylesheet" href="scratch.css/scratch.css">
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+  <header id="top">
+    <h1>Things I Enjoy</h1>
+    <p>Crafting, hiking, yoga, movies, and time with friends and family</p>
+  </header>
+
+  <nav class="site-nav">
+    <a href="#hobbies">Explore my hobbies</a>
+    <a href="index.html">Back to my résumé</a>
+    <a href="app.html">Visit my web app</a>
+  </nav>
+
+  <main>
+    <div class="content-card" id="hobbies">
+      <h2>My Favorite Hobbies</h2>
+      <p>I like having a mix of creative activities, time outdoors, and ways to relax.</p>
+
+      <ol>
+        <li>Be creative
+          <ul>
+            <li>Make crafts</li>
+          </ul>
+        </li>
+        <li>Spend time outdoors
+          <ul>
+            <li>Go hiking</li>
+            <li>Take walks</li>
+          </ul>
+        </li>
+        <li>Relax
+          <ul>
+            <li>Practice yoga</li>
+            <li>Watch movies</li>
+            <li>Spend time with friends and family</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="content-card">
+      <h2>Enjoying the Outdoors</h2>
+      <p>Hiking and walking are two ways I enjoy getting outside and being active.</p>
+      <img
+        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80"
+        alt="A mountain lake surrounded by trees"
+      >
+      <p class="caption">Mountain landscape photo from Unsplash.</p>
+    </div>
+
+    <div class="content-card">
+      <h2>A Yoga Video</h2>
+      <p>Here is a beginner yoga video embedded from YouTube.</p>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/vNyJuQuuMC8"
+        title="20-Minute Yoga for Beginners"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="content-card">
+      <h2>National Parks and the Outdoors</h2>
+      <p>This interactive Tableau visualization shows trends in visits to U.S. national parks.</p>
+      <tableau-viz
+        src="https://public.tableau.com/views/USNationalParksVisitationTrends/Dashboard"
+        toolbar="bottom"
+        hide-tabs>
+      </tableau-viz>
+    </div>
+  </main>
+
+  <footer>
+    <a href="#top">Back to the top</a>
+  </footer>
+</body>
+</html>

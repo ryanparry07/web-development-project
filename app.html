@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free-Time Planner</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #eef4ef;
+      color: #26352b;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 18px rgba(30, 50, 35, 0.14);
+    }
+
+    h1, h2 {
+      color: #355c45;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    select, button {
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      border: 1px solid #b9c9bc;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    button {
+      margin-top: 18px;
+      border: 0;
+      background: #355c45;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #274532;
+    }
+
+    button:focus, select:focus {
+      outline: 3px solid #a8c8af;
+      outline-offset: 2px;
+    }
+
+    #result {
+      min-height: 90px;
+      margin-top: 20px;
+      padding: 18px;
+      background: #eef4ef;
+      border-left: 5px solid #668b70;
+      border-radius: 8px;
+    }
+
+    #saveButton {
+      background: #607d68;
+    }
+
+    #savedList li {
+      margin: 10px 0;
+    }
+
+    .remove-button {
+      width: auto;
+      margin: 0 0 0 10px;
+      padding: 5px 10px;
+      background: #8b4d43;
+      font-size: 0.9rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 22px;
+      color: #355c45;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>What Should I Do?</h1>
+    <p>Choose the kind of activity you feel like doing and how much time you have. I’ll suggest something based on my hobbies.</p>
+
+    <label for="mood">What are you in the mood for?</label>
+    <select id="mood">
+      <option value="any">Surprise me</option>
+      <option value="creative">Something creative</option>
+      <option value="active">Something active</option>
+      <option value="relax">Something relaxing</option>
+      <option value="social">Something social</option>
+    </select>
+
+    <label for="time">How much time do you have?</label>
+    <select id="time">
+      <option value="30">30 minutes or less</option>
+      <option value="90">Up to 90 minutes</option>
+      <option value="180">Any amount of time</option>
+    </select>
+
+    <button id="chooseButton">Choose an activity</button>
+
+    <div id="result" aria-live="polite">
+      Your activity suggestion will appear here.
+    </div>
+
+    <button id="saveButton" disabled>Save this idea</button>
+
+    <h2>My Saved Ideas</h2>
+    <ul id="savedList">
+      <li>Your saved ideas will appear here.</li>
+    </ul>
+
+    <a class="back-link" href="scratch.html">Back to Things I Enjoy</a>
+  </main>
+
+  <script>
+    const activities = [
+      {
+        category: "creative",
+        minutes: 30,
+        name: "Try a small craft",
+        detail: "Choose a simple craft and spend a little time making something."
+      },
+      {
+        category: "active",
+        minutes: 90,
+        name: "Go for a hike",
+        detail: "Pick a trail and enjoy some time outdoors."
+      },
+      {
+        category: "active",
+        minutes: 20,
+        name: "Take a walk",
+        detail: "Go for a short walk and get some fresh air."
+      },
+      {
+        category: "relax",
+        minutes: 20,
+        name: "Do some yoga",
+        detail: "Try a short yoga session and take time to reset."
+      },
+      {
+        category: "relax",
+        minutes: 120,
+        name: "Watch a movie",
+        detail: "Choose a movie you’ve been wanting to see and relax."
+      },
+      {
+        category: "social",
+        minutes: 60,
+        name: "Connect with someone",
+        detail: "Spend time with a friend or family member."
+      }
+    ];
+
+    let currentActivity = null;
+
+    const result = document.getElementById("result");
+    const saveButton = document.getElementById("saveButton");
+    const savedList = document.getElementById("savedList");
+
+    document.getElementById("chooseButton").addEventListener("click", function () {
+      const selectedMood = document.getElementById("mood").value;
+      const availableTime = Number(document.getElementById("time").value);
+
+      const matchingActivities = activities.filter(function (activity) {
+        const matchesMood =
+          selectedMood === "any" || activity.category === selectedMood;
+        const fitsTime = activity.minutes <= availableTime;
+        return matchesMood && fitsTime;
+      });
+
+      if (matchingActivities.length === 0) {
+        currentActivity = null;
+        result.textContent = "No suggestions match those choices. Try a different mood or time.";
+        saveButton.disabled = true;
+        return;
+      }
+
+      const randomIndex = Math.floor(Math.random() * matchingActivities.length);
+      currentActivity = matchingActivities[randomIndex];
+
+      result.innerHTML =
+        "<strong>" + currentActivity.name + "</strong><br>" +
+        currentActivity.detail +
+        "<br><small>About " + currentActivity.minutes + " minutes</small>";
+
+      saveButton.disabled = false;
+    });
+
+    saveButton.addEventListener("click", function () {
+      if (!currentActivity) {
+        return;
+      }
+
+      const firstItem = savedList.querySelector("li");
+      if (firstItem && firstItem.textContent.includes("Your saved ideas")) {
+        firstItem.remove();
+      }
+
+      const item = document.createElement("li");
+      item.append(currentActivity.name + " ");
+
+      const removeButton = document.createElement("button");
+      removeButton.textContent = "Remove";
+      removeButton.className = "remove-button";
+      removeButton.addEventListener("click", function () {
+        item.remove();
+
+        if (savedList.children.length === 0) {
+          const emptyMessage = document.createElement("li");
+          emptyMessage.textContent = "Your saved ideas will appear here.";
+          savedList.appendChild(emptyMessage);
+        }
+      });
+
+      item.appendChild(removeButton);
+      savedList.appendChild(item);
+      saveButton.disabled = true;
+    });
+  </script>
+</body>
+</html>
